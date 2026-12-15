@@ -1,7 +1,8 @@
+using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public partial class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;  // can access move speed in unity inspector - private but editable - easier to test
     private Rigidbody2D rb;
@@ -14,7 +15,6 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    //
     void Update()
     {
         rb.linearVelocity = moveInput * moveSpeed;
@@ -34,5 +34,5 @@ public class PlayerMovement : MonoBehaviour
         animator.SetFloat("InputX", moveInput.x);
         animator.SetFloat("InputY", moveInput.y);
     }
-    
+
 }
